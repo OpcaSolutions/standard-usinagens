@@ -1,0 +1,730 @@
+/* =========================================
+1. VARIÁVEIS DA IDENTIDADE VISUAL
+   ========================================= */
+:root {
+  --cor-fundo-principal: #f4f5f7;
+  --cor-superficie: #ffffff;
+  --cor-texto-principal: #111315;
+  --cor-texto-secundario: #4b5563;
+  --cor-borda: #d4d8df;
+  --cor-destaque: #f97316;
+  --cor-destaque-suave: rgba(249, 115, 22, 0.1);
+  --cor-escura: #111315;
+}
+
+/* =========================================
+2. RESET E CONFIGURAÇÕES GERAIS
+   ========================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  background-color: var(--cor-fundo-principal);
+  color: var(--cor-texto-principal);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.hero-imersivo__topo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 18px 40px;
+  background-color: rgba(17, 19, 21, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hero-imersivo__corpo {
+  width: 100%;
+  padding-top: 112px;
+}
+
+@media (max-width: 720px) {
+  .hero-imersivo__topo {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px 20px;
+    gap: 10px;
+  }
+
+  .hero-imersivo__corpo {
+    padding-top: 132px;
+  }
+
+  .menu-lista {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+}
+
+/* =========================================
+   3 e 4. HERO IMERSIVO COM FOTO DE USINAGEM
+   ========================================= */
+.hero-imersivo {
+  position: relative;
+  min-height: 520px;
+  background-color: var(--cor-escura);
+  background-image: var(--hero-img);
+  background-size: cover;
+  background-position: center;
+  color: var(--cor-superficie);
+  border-bottom: 3px solid var(--cor-destaque);
+}
+
+.hero-imersivo__camada {
+  min-height: 520px;
+  background: linear-gradient(
+    90deg,
+    rgba(17, 19, 21, 0.92) 0%,
+    rgba(17, 19, 21, 0.78) 55%,
+    rgba(17, 19, 21, 0.55) 100%
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-bottom: 56px;
+}
+
+.hero-imersivo__topo {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+
+.marca {
+  color: var(--cor-texto-principal);
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+  border-left: 4px solid var(--cor-destaque);
+  padding-left: 10px;
+}
+
+.marca--clara {
+  color: var(--cor-superficie);
+}
+
+.menu-lista {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.menu-link {
+  color: var(--cor-texto-principal);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.menu-link--claro {
+  color: #e2e8f0;
+}
+
+.menu-link:hover,
+.menu-link--claro:hover {
+  color: var(--cor-destaque);
+}
+
+.hero-imersivo__corpo {
+  width: 100%;
+  padding-top: 40px;
+}
+
+.hero-imersivo__selo {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--cor-destaque);
+  padding-left: 10px;
+  margin-bottom: 14px;
+}
+
+.hero-imersivo__titulo {
+  font-size: clamp(2.2rem, 4.3vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  max-width: 18ch;
+  margin-bottom: 16px;
+}
+
+.hero-destaque {
+  color: var(--cor-destaque);
+}
+
+.hero-imersivo__texto {
+  font-size: 1.05rem;
+  color: #cbd5e1;
+  max-width: 54ch;
+  margin-bottom: 28px;
+}
+
+.hero-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.botao {
+  display: inline-block;
+  padding: 12px 20px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.botao--primario {
+  background-color: var(--cor-destaque);
+  color: var(--cor-superficie);
+  border: 1px solid var(--cor-destaque);
+}
+
+.botao--primario:hover {
+  background-color: #ea580c;
+  border-color: #ea580c;
+}
+
+.botao--secundario {
+  background-color: transparent;
+  color: var(--cor-superficie);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.botao--secundario:hover {
+  border-color: var(--cor-destaque);
+  color: var(--cor-destaque);
+}
+
+@media (max-width: 720px) {
+  .hero-imersivo__topo {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .menu-lista {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+}
+
+/* =========================================
+   4B. FAIXA DE DESTAQUE TÉCNICO
+   ========================================= */
+.faixa-destaque {
+  background-color: var(--cor-escura);
+  color: var(--cor-superficie);
+  padding: 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  border-bottom: 3px solid var(--cor-destaque);
+}
+
+.faixa-destaque__item {
+  border-left: 3px solid var(--cor-destaque);
+  padding-left: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.faixa-destaque__rotulo {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: #94a3b8;
+}
+
+.faixa-destaque__valor {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--cor-superficie);
+}
+
+/* =========================================
+5. SEÇÃO QUEM SOMOS (#quem-somos)
+   ========================================= */
+.secao-quem-somos {
+  padding: 72px 24px;
+}
+
+.quem-somos-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.secao-quem-somos__conteudo {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-left: 4px solid var(--cor-destaque);
+  border-radius: 2px;
+  padding: 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.secao-quem-somos__selo {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: var(--cor-destaque);
+  margin-bottom: 8px;
+}
+
+.secao-quem-somos__titulo {
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--cor-texto-principal);
+  margin-bottom: 14px;
+}
+
+.secao-quem-somos__texto {
+  color: var(--cor-texto-secundario);
+  margin-bottom: 12px;
+}
+
+.secao-quem-somos__texto:last-child {
+  margin-bottom: 0;
+}
+
+.quem-somos__pilares {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pilar-item {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-top: 3px solid var(--cor-escura);
+  border-radius: 2px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  transition: border-top-color 0.2s ease;
+}
+
+.pilar-item:hover {
+  border-top-color: var(--cor-destaque);
+}
+
+.pilar-item__numero {
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--cor-destaque);
+  line-height: 1.4;
+}
+
+.pilar-item__titulo {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--cor-texto-principal);
+  margin-bottom: 4px;
+}
+
+.pilar-item__texto {
+  font-size: 0.9rem;
+  color: var(--cor-texto-secundario);
+  line-height: 1.45;
+}
+
+/* =========================================
+6. SEÇÃO GABARITOS (#gabaritos)
+   ========================================= */
+.secao-gabaritos {
+  padding: 72px 24px;
+}
+
+.secao-gabaritos__titulo {
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--cor-texto-principal);
+  margin-bottom: 24px;
+  border-left: 4px solid var(--cor-destaque);
+  padding-left: 12px;
+}
+
+.gabaritos-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.gabarito-card {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-top: 3px solid var(--cor-escura);
+  border-radius: 2px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s ease, border-top-color 0.2s ease, transform 0.2s ease;
+}
+
+.gabarito-card:hover {
+  border-color: #b8bec8;
+  border-top-color: var(--cor-destaque);
+  transform: translateY(-3px);
+}
+
+.gabarito-card__imagem {
+  width: 100%;
+  height: 184px;
+  object-fit: cover;
+  display: block;
+  border-bottom: 1px solid var(--cor-borda);
+  transition: transform 0.3s ease;
+}
+
+.gabarito-card:hover .gabarito-card__imagem {
+  transform: scale(1.03);
+}
+
+.gabarito-card__corpo {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.gabarito-card__codigo {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--cor-destaque);
+  margin-bottom: 6px;
+}
+
+.gabarito-card__titulo {
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--cor-texto-principal);
+  margin-bottom: 10px;
+}
+
+.gabarito-card__descricao {
+  font-size: 0.94rem;
+  color: var(--cor-texto-secundario);
+}
+
+/* =========================================
+7. LOCALIZAÇÃO E CONTATO (#localizacao-contato)
+   ========================================= */
+.secao-contato {
+  padding: 72px 24px;
+}
+
+.secao-contato__selo {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: var(--cor-destaque);
+  margin-bottom: 6px;
+}
+
+.secao-contato__titulo {
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--cor-texto-principal);
+  margin-bottom: 24px;
+  border-left: 4px solid var(--cor-destaque);
+  padding-left: 12px;
+}
+
+.contato-grade {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.contato-bloco {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-top: 3px solid var(--cor-escura);
+  border-radius: 2px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+}
+
+.contato-bloco__titulo {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--cor-texto-principal);
+  margin-bottom: 10px;
+}
+
+.contato-bloco__texto {
+  font-size: 0.95rem;
+  color: var(--cor-texto-secundario);
+  margin-bottom: 20px;
+}
+
+.contato-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: auto;
+}
+
+.contato-item {
+  border-left: 3px solid var(--cor-borda);
+  padding-left: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.contato-item__rotulo {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--cor-texto-secundario);
+}
+
+.contato-item__valor {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--cor-texto-principal);
+}
+
+.contato-link {
+  color: var(--cor-destaque);
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+}
+
+.contato-link:hover {
+  text-decoration: underline;
+}
+
+.mapa-moldura {
+  width: 100%;
+  height: 240px;
+  border: 1px solid var(--cor-borda);
+  margin-top: auto;
+}
+
+.mapa-moldura iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* =========================================
+8. RODAPÉ (<footer>)
+   ========================================= */
+.rodape {
+  background-color: var(--cor-escura);
+  color: #cbd5e1;
+  padding: 22px 24px;
+  text-align: center;
+  font-size: 0.88rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* =========================================
+9. RESPONSIVO
+   ========================================= */
+@media (max-width: 860px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-grid__principal {
+    padding: 24px;
+  }
+
+  .quem-somos-grid,
+  .contato-grade {
+    grid-template-columns: 1fr;
+  }
+}
+/* Centralização do conteúdo do Hero */
+.hero-imersivo__corpo--centro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: 112px;
+}
+
+.hero-imersivo__titulo--centro {
+  max-width: none;
+}
+
+.hero-imersivo__texto--centro {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-acoes--centro {
+  justify-content: center;
+}
+
+/* Cards de gabaritos clicáveis */
+.gabarito-card__link {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.gabarito-card__saiba-mais {
+  margin-top: auto;
+  padding-top: 14px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--cor-destaque);
+}
+
+/* Formulário de contato */
+.contato-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.campo-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--cor-texto-principal);
+}
+
+.campo-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 2px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--cor-texto-principal);
+  background-color: var(--cor-fundo-principal);
+}
+
+.campo-input:focus {
+  outline: none;
+  border-color: var(--cor-destaque);
+  background-color: var(--cor-superficie);
+}
+
+.form-feedback {
+  font-size: 0.9rem;
+  font-weight: 600;
+  min-height: 20px;
+  color: var(--cor-texto-principal);
+}
+
+/* Rodapé colado na base quando a página tem pouco conteúdo */
+body.pagina-interna {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+body.pagina-interna .conteudo-principal {
+  flex: 1;
+}
+
+/* Layout de texto + foto na página Trajetória */
+.trajetoria-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.trajetoria-foto-bloco {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-top: 3px solid var(--cor-escura);
+  border-radius: 2px;
+  padding: 14px;
+}
+
+.trajetoria-foto {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+  border-radius: 2px;
+}
+
+.trajetoria-legenda {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: var(--cor-texto-secundario);
+  line-height: 1.45;
+  text-align: center;
+}
+
+@media (max-width: 860px) {
+  .trajetoria-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Espaçamento do bloco do formulário na página de contato */
+.contato-formulario-card {
+  margin-top: 24px;
+}
+

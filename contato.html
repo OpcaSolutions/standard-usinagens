@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contato — Standard Usinagens</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body class="pagina-interna">
+
+  <!-- TOPO / CABEÇALHO FIXO -->
+  <header id="inicio" class="hero-imersivo" style="--hero-img: url('imagens/gabarito_furacao.jpg'); min-height: 320px;">
+    <div class="hero-imersivo__camada" style="min-height: 320px; padding-bottom: 36px;">
+      <div class="hero-imersivo__topo">
+        <a href="index.html#inicio" class="marca marca--clara">
+          <span class="hero-destaque">Standard</span> Usinagens
+        </a>
+
+        <nav aria-label="Menu principal">
+          <ul class="menu-lista">
+            <li><a href="index.html#inicio" class="menu-link menu-link--claro">Início</a></li>
+            <li><a href="index.html#quem-somos" class="menu-link menu-link--claro">Quem somos</a></li>
+            <li><a href="trajetoria.html" class="menu-link menu-link--claro">Trajetória</a></li>
+            <li><a href="index.html#gabaritos" class="menu-link menu-link--claro">Gabaritos</a></li>
+            <li><a href="contato.html" class="menu-link menu-link--claro">Contato</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="container hero-imersivo__corpo hero-imersivo__corpo--centro" style="padding-top: 104px;">
+        <span class="hero-imersivo__selo">ATENDIMENTO TÉCNICO &amp; LOCALIZAÇÃO</span>
+        <h1 class="hero-imersivo__titulo hero-imersivo__titulo--centro">
+          <span class="hero-destaque">Contato</span> e Localização
+        </h1>
+        <p class="hero-imersivo__texto hero-imersivo__texto--centro">
+          Canais diretos de engenharia e compras em São José dos Campos — SP.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main class="conteudo-principal">
+    <section id="localizacao-contato" class="secao-contato">
+      <div class="container">
+        <span class="secao-contato__selo">FALE COM A EQUIPE</span>
+        <h2 class="secao-contato__titulo">Onde estamos e Contato</h2>
+
+        <div class="contato-grade">
+          <!-- BLOCO DE CONTATO DIRETO (MESMAS INFOS DA HOME) -->
+          <div class="contato-bloco">
+            <h3 class="contato-bloco__titulo">Canal Direto — Engenharia e Compras</h3>
+            <p class="contato-bloco__texto">
+              Para envio de especificações técnicas, desenhos ou consulta institucional sobre gabaritos e dispositivos:
+            </p>
+
+            <div class="contato-lista">
+              <div class="contato-item">
+                <span class="contato-item__rotulo">E-MAIL TÉCNICO</span>
+                <a href="mailto:contato@standardusinagemsjc.com.br" class="contato-link">
+                  contato@standardusinagemsjc.com.br
+                </a>
+              </div>
+
+              <div class="contato-item">
+                <span class="contato-item__rotulo">BASE OPERACIONAL</span>
+                <span class="contato-item__valor">São José dos Campos — SP (Vale do Paraíba)</span>
+              </div>
+
+              <div class="contato-item">
+                <span class="contato-item__rotulo">HORÁRIO DE ATENDIMENTO</span>
+                <span class="contato-item__valor">Segunda a Quinta, das 07h às 17h<br /> Sexta, das 7h as 15h30</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- BLOCO DO MAPA (MESMA INFO DA HOME) -->
+          <div class="contato-bloco contato-bloco--mapa">
+            <h3 class="contato-bloco__titulo">Localização</h3>
+            <p class="contato-bloco__texto">São José dos Campos — Polo Industrial e Aeronáutico</p>
+            <div class="mapa-moldura">
+              <iframe
+                title="Mapa de São José dos Campos - SP"
+                src="https://www.google.com/maps?q=S%C3%A3o+Jos%C3%A9+dos+Campos,+SP&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+
+        <!-- FORMULÁRIO DE CONTATO -->
+        <div class="contato-bloco contato-formulario-card">
+          <h3 class="contato-bloco__titulo">Enviar mensagem para atendimento</h3>
+          <p class="contato-bloco__texto">
+            Preencha os dados abaixo para que possamos retornar o contato depois:
+          </p>
+
+          <form id="form-contato" class="contato-form" action="/api/contato" method="post" novalidate>
+            <div class="campo-grupo">
+              <label for="nome" class="campo-label">Nome</label>
+              <input
+                type="text"
+                id="nome"
+                name="nome"
+                class="campo-input"
+                placeholder="Seu nome completo"
+                required
+              />
+            </div>
+
+            <div class="campo-grupo">
+              <label for="empresa" class="campo-label">Empresa que representa</label>
+              <input
+                type="text"
+                id="empresa"
+                name="empresa"
+                class="campo-input"
+                placeholder="Nome da empresa"
+                required
+              />
+            </div>
+
+            <div class="campo-grupo">
+              <label for="email" class="campo-label">E-mail para contato</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                class="campo-input"
+                placeholder="nome@empresa.com.br"
+                required
+              />
+            </div>
+
+            <div class="campo-grupo">
+              <label for="assunto" class="campo-label">Assunto</label>
+              <input
+                type="text"
+                id="assunto"
+                name="assunto"
+                class="campo-input"
+                placeholder="Ex.: Orçamento de gabarito de furação"
+                required
+              />
+            </div>
+
+            <div class="hero-acoes">
+              <button type="submit" class="botao botao--primario">Enviar solicitação</button>
+            </div>
+
+            <p id="form-feedback" class="form-feedback" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>&copy; 2026 Standard Usinagens - Projeto de mostruário.</p>
+  </footer>
+
+</body>
+</html>
