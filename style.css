@@ -31,6 +31,10 @@ body {
   color: var(--cor-texto-principal);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
 }
 
 .container {
@@ -566,6 +570,8 @@ body {
 8. RODAPÉ (<footer>)
    ========================================= */
 .rodape {
+  margin-top: auto;
+  clear: both;
   background-color: var(--cor-escura);
   color: #cbd5e1;
   padding: 22px 24px;
